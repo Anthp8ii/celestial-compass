@@ -101,49 +101,37 @@ export const HomePage: React.FC<HomePageProps> = ({
       </div>
 
       <div className="container mx-auto px-3 sm:px-4 py-5 sm:py-8 max-w-5xl relative z-10 space-y-6 sm:space-y-12 animate-fade-in">
-        {/* Top Header / Account Banner */}
-        <header className="bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400">
-              <CelestialCompassIcon className="w-7 h-7" />
-            </div>
-            <div>
-              <h1 className="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2">
-                <span>Celestial Compass</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                  Orrery
-                </span>
-              </h1>
-              <p className="text-xs text-slate-400">
-                AI Astrology · 6 Sentinels · D&D Adventure Board
-              </p>
-            </div>
+        {/* Minimalistic Top Bar */}
+        <div className="flex items-center justify-between gap-3 py-1 border-b border-white/5">
+          <div className="flex items-center gap-2 text-xs text-slate-400">
+            <CelestialCompassIcon className="w-4 h-4 text-indigo-400 flex-shrink-0" />
+            <span className="font-medium text-slate-300">Orrery</span>
+            <span className="hidden sm:inline text-slate-600">·</span>
+            <span className="hidden sm:inline text-slate-500">AI Astrology &amp; Tarot</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div>
             {firebaseUser ? (
-              <div className="flex items-center gap-2.5 p-1.5 pl-2.5 pr-4 rounded-full bg-slate-800 border border-indigo-500/40 text-xs">
+              <div className="flex items-center gap-2 text-xs text-slate-300">
                 {firebaseUser.photoURL ? (
                   <img
                     src={firebaseUser.photoURL}
                     alt=""
                     referrerPolicy="no-referrer"
-                    className="w-6 h-6 rounded-full object-cover border border-indigo-400"
+                    className="w-5 h-5 rounded-full object-cover border border-white/20"
                   />
                 ) : (
-                  <div className="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white text-[10px]">
+                  <div className="w-5 h-5 rounded-full bg-indigo-600/80 flex items-center justify-center font-semibold text-white text-[10px]">
                     {firebaseUser.displayName?.charAt(0) || 'U'}
                   </div>
                 )}
-                <div>
-                  <span className="font-semibold text-white block leading-tight">{firebaseUser.displayName}</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Google Connected</span>
-                </div>
+                <span className="font-medium truncate max-w-[120px]">{firebaseUser.displayName}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Connected" />
               </div>
             ) : (
               <button
                 onClick={signInWithGoogle}
-                className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs shadow-md transition-all flex items-center gap-2"
+                className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white font-medium rounded-full text-xs transition-colors flex items-center gap-1.5"
               >
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -151,11 +139,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                 </svg>
-                <span>Sign In with Google</span>
+                <span>Sign In</span>
               </button>
             )}
           </div>
-        </header>
+        </div>
 
         {/* Hero Section */}
         <section className="text-center space-y-4 max-w-2xl mx-auto pt-2">
