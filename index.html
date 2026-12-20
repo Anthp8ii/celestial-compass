@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a855f7'%3E%3Cpath d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>Celestial Compass | AI Astrology, Horoscope & Tarot Guide</title>
+    <meta name="description" content="Unlock your cosmic identity with Celestial Compass, your personal AI astrology guide. Get free daily horoscopes, tarot card readings, birth chart analysis, and love compatibility insights. Start your spiritual journey today!" />
+    <meta name="keywords" content="ai astrology, daily horoscope, free tarot reading, zodiac compatibility, natal chart calculator, birth chart analysis, spiritual guide, numerology, cosmic connect, celestial compass, gemini ai, star sign, love astrology" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Celestial Compass | AI Astrology & Tarot Guide" />
+    <meta property="og:description" content="Get free daily horoscopes, AI tarot readings, and birth chart analysis. Your personal, private guide to the stars." />
+    <meta property="og:image" content="https://source.unsplash.com/1200x630/?galaxy,astrology,mystical" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Celestial Compass | AI Astrology & Tarot Guide" />
+    <meta property="twitter:description" content="Get free daily horoscopes, AI tarot readings, and birth chart analysis. Your personal, private guide to the stars." />
+    <meta property="twitter:image" content="https://source.unsplash.com/1200x630/?galaxy,astrology,mystical" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+
+    <style>
+      body {
+        background-color: #0f172a; /* bg-slate-900 */
+        font-family: 'Inter', sans-serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #14b8a6; /* teal-500 */
+        border-radius: 3px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+         background: #0d9488; /* teal-600 */
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+      @keyframes popIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .animate-pop-in {
+        animation: popIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+
+      @keyframes magical-reveal {
+        from { 
+            opacity: 0; 
+            transform: scale(0.95) translateY(10px);
+            filter: blur(5px);
+        }
+        to { 
+            opacity: 1; 
+            transform: scale(1) translateY(0);
+            filter: blur(0);
+        }
+      }
+      .animate-magical-reveal {
+          animation: magical-reveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+
+      /* 3D Symbol Styles */
+      @keyframes spin {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(360deg); }
+      }
+      @keyframes pulse3d {
+        0%, 100% { transform: scale3d(1, 1, 1); }
+        50% { transform: scale3d(1.1, 1.1, 1.1); }
+      }
+      @keyframes float3d {
+        0%, 100% { transform: translate3d(0, 0, 0) rotateY(10deg); }
+        50% { transform: translate3d(0, -8px, 0) rotateY(-10deg); }
+      }
+
+      .zodiac-3d-container {
+        perspective: 1000px;
+        display: inline-block;
+      }
+      .zodiac-3d-symbol {
+        transform-style: preserve-3d;
+        transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.2em;
+        height: 1.2em;
+      }
+      
+      .zodiac-3d-symbol.animate-spin { animation: spin 20s linear infinite; }
+      .zodiac-3d-symbol.animate-pulse { animation: pulse3d 5s ease-in-out infinite; }
+      .zodiac-3d-symbol.animate-float { animation: float3d 7s ease-in-out infinite; }
+
+      .zodiac-3d-container:hover .zodiac-3d-symbol {
+        animation-play-state: paused;
+        transform: scale(1.1) rotateY(25deg);
+      }
+      .zodiac-3d-symbol-inner {
+        transform: translateZ(15px); /* Pushes the symbol forward for a 3D effect */
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.1);
+      }
+
+      /* Starfield background for Cosmic Voyage */
+      @keyframes move-stars {
+        from { background-position: 0 0; }
+        to { background-position: -10000px 5000px; }
+      }
+      .starfield {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-repeat: repeat;
+        background-size: 1000px 1000px;
+        opacity: 0;
+        animation: move-stars 200s linear infinite;
+        transition: opacity 1s ease-in-out;
+      }
+      .stars-sm {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Ccircle fill='%23FFF' cx='50' cy='50' r='1'/%3E%3Ccircle fill='%23FFF' cx='250' cy='300' r='1'/%3E%3Ccircle fill='%23FFF' cx='800' cy='700' r='1'/%3E%3Ccircle fill='%23FFF' cx='600' cy='100' r='1'/%3E%3Ccircle fill='%23FFF' cx='900' cy='450' r='1'/%3E%3C/svg%3E");
+        animation-duration: 200s;
+      }
+      .stars-md {
+         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Ccircle fill='%23FFF' cx='100' cy='800' r='1.5'/%3E%3Ccircle fill='%23FFF' cx='400' cy='400' r='1.5'/%3E%3Ccircle fill='%23FFF' cx='700' cy='200' r='1.5'/%3E%3Ccircle fill='%23FFF' cx='950' cy='900' r='1.5'/%3E%3C/svg%3E");
+        animation-duration: 150s;
+      }
+      .stars-lg {
+         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Ccircle fill='%23FFF' cx='150' cy='150' r='2'/%3E%3Ccircle fill='%23FFF' cx='500' cy='600' r='2'/%3E%3Ccircle fill='%23FFF' cx='850' cy='300' r='2'/%3E%3C/svg%3E");
+        animation-duration: 100s;
+      }
+
+      /* Gamification Styles */
+      .xp-bar {
+        transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .xp-toast-enter {
+        animation: toastIn 0.4s ease-out forwards;
+      }
+
+      /* Sidebar Tooltip */
+      .sidebar-tooltip {
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s 0.1s, visibility 0.2s 0.1s; /* Add a small delay */
+        pointer-events: none;
+      }
+      .group:hover .sidebar-tooltip {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Planet 3D Styles */
+      .planet-container {
+        perspective: 800px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+      .planet-3d {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        transform-style: preserve-3d;
+        animation: spin 15s linear infinite;
+        position: relative;
+        box-shadow: 
+          inset 0 0 20px rgba(255, 255, 255, 0.3), /* Inner glow */
+          0 0 30px rgba(0, 0, 0, 0.5); /* Outer shadow */
+      }
+      .planet-3d::before { /* Add a shadow effect */
+        content: '';
+        position: absolute;
+        top: 110%;
+        left: 10%;
+        width: 80%;
+        height: 10px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 50%;
+        filter: blur(5px);
+        transform: rotateX(80deg);
+      }
+
+      /* Planet specific styles */
+      .planet-sun { background: radial-gradient(circle, #ffd700, #ff8c00, #ff4500); }
+      .planet-moon { background: radial-gradient(circle, #f0f0f0, #c0c0c0, #a9a9a9); }
+      .planet-mercury { background: radial-gradient(circle, #e6e6e6, #b0a8a1, #8a7f78); }
+      .planet-venus { background: radial-gradient(circle, #fff8dc, #ffebcd, #e8c3a1); }
+      .planet-mars { background: radial-gradient(circle, #ff6347, #cd5c5c, #b22222); }
+      .planet-jupiter { background: radial-gradient(circle, #f5deb3, #d2b48c, #a0522d); }
+      .planet-saturn { background: radial-gradient(circle, #f0e68c, #daa520, #b8860b); }
+      .planet-saturn::after { /* Rings for Saturn */
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -25%;
+        width: 150%;
+        height: 10px;
+        background: rgba(210, 180, 140, 0.6);
+        border-radius: 50%;
+        transform: translateY(-50%) rotateX(75deg);
+        box-shadow: 0 0 10px rgba(255,255,255,0.4);
+      }
+      .planet-uranus { background: radial-gradient(circle, #afeeee, #40e0d0, #00ced1); }
+      .planet-neptune { background: radial-gradient(circle, #87cefa, #4682b4, #00008b); }
+      .planet-pluto { background: radial-gradient(circle, #d2b48c, #a0522d, #8b4513); }
+      .planet-default { background: radial-gradient(circle, #777, #555, #333); }
+      
+      /* Interactive Loader Styles */
+      .interactive-loader-container {
+        position: fixed;
+        inset: 0;
+        background-color: #0f172a; /* bg-slate-900 */
+        z-index: 100;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      .interactive-loader-container .starfield {
+        opacity: 1; /* Make stars visible immediately */
+      }
+
+      .celestial-objects {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .celestial-object {
+        position: absolute;
+        color: #e2e8f0; /* slate-200 */
+        animation: float-celestial linear infinite alternate;
+        cursor: pointer;
+        transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+        user-select: none;
+        will-change: transform;
+      }
+      .celestial-object:hover {
+          transform: scale(1.5);
+          opacity: 1 !important;
+          text-shadow: 0 0 10px #fff;
+      }
+
+      @keyframes float-celestial {
+        from { transform: translate(0, 0) rotate(0deg); }
+        to { transform: translate(25px, 25px) rotate(15deg); }
+      }
+
+      .celestial-object.interacted {
+          animation: ripple-effect 0.5s ease-out forwards;
+      }
+      @keyframes ripple-effect {
+          0% { transform: scale(1.5); opacity: 1; }
+          100% { transform: scale(3.5); opacity: 0; }
+      }
+
+      .loader-text-container {
+          position: relative;
+          z-index: 10;
+          text-align: center;
+          padding: 2rem;
+          background: rgba(15, 23, 42, 0.5);
+          border-radius: 1rem;
+          backdrop-filter: blur(5px);
+          -webkit-backdrop-filter: blur(5px);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Oracle Sphere Styles */
+      @keyframes sphere-pulse {
+        0%, 100% { 
+          box-shadow: 0 0 20px #a855f7, 0 0 40px #a855f7, inset 0 0 15px rgba(255,255,255,0.5);
+          transform: scale(1);
+        }
+        50% { 
+          box-shadow: 0 0 30px #d8b4fe, 0 0 60px #d8b4fe, inset 0 0 20px rgba(255,255,255,0.7);
+          transform: scale(1.05);
+        }
+      }
+      .oracle-sphere {
+        animation: sphere-pulse 6s ease-in-out infinite;
+      }
+
+      .camera-view video {
+        transform: scaleX(-1); /* Mirror view */
+      }
+      .hand-outline {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1' stroke='rgba(255,255,255,0.5)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21.75 9.75v8.25a2.25 2.25 0 01-2.25 2.25H4.5A2.25 2.25 0 012.25 18V9.75m19.5 0a2.25 2.25 0 00-2.25-2.25H4.5a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.625a2.25 2.25 0 01-2.36 0l-7.5-4.625A2.25 2.25 0 012.25 9.993V9.75m19.5 0a2.25 2.25 0 00-2.25-2.25H4.5a2.25 2.25 0 00-2.25 2.25M12 12.75a2.25 2.25 0 110-4.5 2.25 2.25 0 010 4.5z' /%3E%3C/svg%3E");
+        background-size: 60%;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.8;
+      }
+      .listening-indicator span {
+        animation: sound-wave 1.2s infinite ease-in-out;
+      }
+      @keyframes sound-wave {
+        0%, 100% { transform: scaleY(0.4); }
+        50% { transform: scaleY(1); }
+      }
+
+      /* Rune Casting Styles */
+      .rune-casting-area {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin: 1rem auto;
+        perspective: 1200px;
+        background-image: radial-gradient(circle, rgba(30, 27, 47, 0.5) 0%, rgba(15, 23, 42, 0) 70%);
+      }
+      .rune-stone {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 50px;
+        height: 50px;
+        margin: -25px 0 0 -25px;
+        font-size: 2rem;
+        font-family: monospace;
+        color: #a78bfa; /* violet-400 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(30, 27, 47, 0.6);
+        border: 1px solid rgba(167, 139, 250, 0.4);
+        border-radius: 8px;
+        transform-style: preserve-3d;
+        transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+        box-shadow: 0 0 10px rgba(167, 139, 250, 0.3), inset 0 0 5px rgba(0,0,0,0.5);
+        text-shadow: 0 0 8px #a78bfa;
+        opacity: 0;
+        animation: fadeInRune 0.5s forwards;
+      }
+
+      @keyframes fadeInRune {
+        to { opacity: 1; }
+      }
+      
+      .rune-stone.casting {
+        animation: cast-rune 2s ease-in-out forwards;
+      }
+
+      @keyframes cast-rune {
+        0% { transform: var(--start-transform); opacity: 1; }
+        50% { transform: translateZ(200px) rotateY(720deg) rotateX(360deg) scale(0.5); opacity: 0.5; }
+        100% { transform: var(--start-transform); opacity: 0; }
+      }
+
+      .rune-stone.selected-animation {
+        opacity: 0;
+        animation: select-rune 1s 2s forwards cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      
+      @keyframes select-rune {
+        from {
+          opacity: 0;
+          transform: translateZ(200px) scale(0.5) rotateY(360deg);
+        }
+        to {
+          opacity: 1;
+          transform: translateZ(50px) scale(3) rotateY(0deg);
+        }
+      }
+
+      .selected-rune-display {
+        font-size: 6rem;
+        font-family: monospace;
+        color: #facc15; /* yellow-400 */
+        text-shadow: 0 0 15px #facc15, 0 0 30px #facc15;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.14.0",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

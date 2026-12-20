@@ -1,0 +1,10 @@
+{
+  "name": "Celestial Compass | AI Astrology, Horoscope & Tarot Guide",
+  "description": "Unlock your cosmic identity with Celestial Compass, your personal AI astrology guide. Get free daily horoscopes, tarot card readings, birth chart analysis, and love compatibility insights.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

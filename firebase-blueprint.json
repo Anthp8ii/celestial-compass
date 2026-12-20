@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with cosmic astrological information, D&D adventure board position, and Google authentication",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "zodiacSign": { "type": "string" },
+        "sunSign": { "type": "string" },
+        "moonSign": { "type": "string" },
+        "risingSign": { "type": "string" },
+        "bio": { "type": "string" },
+        "cosmicTitle": { "type": "string" },
+        "favoriteElement": { "type": "string" },
+        "favoriteCrystal": { "type": "string" },
+        "xp": { "type": "number" },
+        "boardTile": { "type": "number" },
+        "guardianSentinel": { "type": "string" },
+        "completedQuestCount": { "type": "number" },
+        "lastQuestSolved": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "displayName", "email"]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "Friendship connection or request between cosmic users",
+      "type": "object",
+      "properties": {
+        "friendId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "zodiacSign": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "incoming"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["friendId", "displayName", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public and personal user profiles with live adventure board positions"
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": "Friend",
+      "description": "Friend connections for a user"
+    }
+  }
+}
