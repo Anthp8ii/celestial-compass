@@ -124,6 +124,10 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // 2. Listen to Firebase Authentication State
   useEffect(() => {
+    if (!auth) {
+      setIsAuthLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       setFirebaseUser(fbUser);
       setIsAuthLoading(false);

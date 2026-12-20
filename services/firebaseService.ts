@@ -35,19 +35,26 @@ const firebaseConfig = {
   firestoreDatabaseId: import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID || '',
 };
 
-// 1. Initialize Firebase App
-export const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId
+);
+
+// 1. Initialize Firebase App (only if configured)
+export const app = isFirebaseConfigured
+  ? (getApps().length === 0 ? initializeApp(firebaseConfig) : getApp())
+  : null;
 
 // 2. Initialize Auth
-export const auth = getAuth(app);
+export const auth = app ? getAuth(app) : null;
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 // 3. Initialize Firestore with the provisioned database ID
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || undefined);
+export const db = app ? getFirestore(app, firebaseConfig.firestoreDatabaseId || undefined) : null;
 
 // Validate Connection to Firestore (Per mandatory skill requirement)
 async function testConnection() {
+  if (!db) return;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
@@ -60,16 +67,21 @@ testConnection();
 
 // Auth Helpers
 export async function signInWithGoogle(): Promise<FirebaseUser> {
+  if (!auth) {
+    throw new Error('Firebase is not configured. Add VITE_FIREBASE_* environment variables to enable Google Sign-In.');
+  }
   const result = await signInWithPopup(auth, googleProvider);
   return result.user;
 }
 
 export async function signOutUser(): Promise<void> {
+  if (!auth) return;
   await signOut(auth);
 }
 
 // User Profile Firestore Methods
 export async function fetchUserProfile(uid: string): Promise<CosmicUserProfile | null> {
+  if (!db) return null;
   try {
     const userDocRef = doc(db, 'users', uid);
     const snap = await getDoc(userDocRef);
@@ -84,6 +96,7 @@ export async function fetchUserProfile(uid: string): Promise<CosmicUserProfile |
 }
 
 export async function saveUserProfile(profile: Partial<CosmicUserProfile> & { id: string }): Promise<void> {
+  if (!db) return;
   try {
     const userDocRef = doc(db, 'users', profile.id);
     const existing = await getDoc(userDocRef);
@@ -122,6 +135,7 @@ export async function saveUserProfile(profile: Partial<CosmicUserProfile> & { id
 
 // Fetch Other Cosmic Seekers for Friend Discovery
 export async function fetchDiscoverableUsers(currentUserId?: string): Promise<CosmicUserProfile[]> {
+  if (!db) return [];
   try {
     const usersCol = collection(db, 'users');
     const q = query(usersCol, limit(30));
@@ -146,6 +160,7 @@ export async function sendFriendRequest(
   currentUser: CosmicUserProfile,
   targetUser: CosmicUserProfile
 ): Promise<void> {
+  if (!db) return;
   const now = new Date().toISOString();
 
   // In Current User's friends subcollection: status is 'pending'
@@ -175,6 +190,7 @@ export async function acceptFriendRequest(
   currentUserId: string,
   targetUserId: string
 ): Promise<void> {
+  if (!db) return;
   const now = new Date().toISOString();
 
   // Accept on current user's document
@@ -190,6 +206,7 @@ export async function removeFriend(
   currentUserId: string,
   targetUserId: string
 ): Promise<void> {
+  if (!db) return;
   const myFriendDoc = doc(db, 'users', currentUserId, 'friends', targetUserId);
   await deleteDoc(myFriendDoc);
 
@@ -202,6 +219,10 @@ export function subscribeToFriends(
   userId: string,
   callback: (friends: Friendship[]) => void
 ) {
+  if (!db) {
+    callback([]);
+    return () => {};
+  }
   const friendsCol = collection(db, 'users', userId, 'friends');
   return onSnapshot(friendsCol, (snap) => {
     const list: Friendship[] = [];
@@ -218,6 +239,10 @@ export function subscribeToFriends(
 export function subscribeToAllAdventurers(
   callback: (adventurers: CosmicUserProfile[]) => void
 ) {
+  if (!db) {
+    callback([]);
+    return () => {};
+  }
   const usersCol = collection(db, 'users');
   return onSnapshot(usersCol, (snap) => {
     const list: CosmicUserProfile[] = [];
@@ -258,6 +283,7 @@ export function subscribeToAllAdventurers(
 }
 
 export async function updateUserBoardTile(userId: string, tile: number, questCount?: number): Promise<void> {
+  if (!db) return;
   try {
     const userDoc = doc(db, 'users', userId);
     await setDoc(userDoc, {
