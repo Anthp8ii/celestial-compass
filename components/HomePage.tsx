@@ -88,16 +88,19 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Deep Space Background */}
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-black" />
 
-      {/* Subtle Starfield */}
-      <div className="absolute inset-0 -z-10 opacity-50">
+      {/* Subtle Starfield (simplified on smaller devices for performance & clarity) */}
+      <div className="absolute inset-0 -z-10 opacity-40 sm:opacity-50">
         <div className="starfield stars-sm" style={{ opacity: 0.3, animationDuration: '200s' }} />
-        <div className="starfield stars-md" style={{ opacity: 0.5, animationDuration: '150s' }} />
-        <div className="starfield stars-lg" style={{ opacity: 0.7, animationDuration: '100s' }} />
+        <div className="hidden sm:block starfield stars-md" style={{ opacity: 0.5, animationDuration: '150s' }} />
+        <div className="hidden md:block starfield stars-lg" style={{ opacity: 0.7, animationDuration: '100s' }} />
       </div>
 
-      <SentientBackground />
+      {/* Floating glyphs only on medium+ screens to lessen clutter on mobile */}
+      <div className="hidden md:block">
+        <SentientBackground />
+      </div>
 
-      <div className="container mx-auto px-4 py-8 max-w-5xl relative z-10 space-y-12 animate-fade-in">
+      <div className="container mx-auto px-3 sm:px-4 py-5 sm:py-8 max-w-5xl relative z-10 space-y-6 sm:space-y-12 animate-fade-in">
         {/* Top Header / Account Banner */}
         <header className="bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-3">

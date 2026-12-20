@@ -404,6 +404,28 @@
         color: #facc15; /* yellow-400 */
         text-shadow: 0 0 15px #facc15, 0 0 30px #facc15;
       }
+
+      html, body {
+        overflow-x: hidden;
+      }
+
+      @media (max-width: 768px) {
+        .selected-rune-display {
+          font-size: 4rem;
+        }
+        .starfield {
+          animation: none !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .starfield,
+        .celestial-object,
+        .animate-shimmer,
+        .animate-pulse {
+          animation: none !important;
+        }
+      }
     </style>
 </head>
   <body>

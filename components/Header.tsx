@@ -13,9 +13,10 @@ interface HeaderProps {
   currentSign?: ZodiacSign | null;
   onSelectSign?: (sign: ZodiacSign) => void;
   onNavigate?: (feature: FeatureView) => void;
+  onOpenMobileMenu?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onReset, showReset, currentSign, onSelectSign, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({ onReset, showReset, currentSign, onSelectSign, onNavigate, onOpenMobileMenu }) => {
   const { user, firebaseUser, signInWithGoogle } = useUser();
   const [isSignPickerOpen, setIsSignPickerOpen] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(cosmicAudio.getIsPlaying());
@@ -47,19 +48,32 @@ export const Header: React.FC<HeaderProps> = ({ onReset, showReset, currentSign,
     <header className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-indigo-950/20 transition-all duration-300">
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent opacity-60"></div>
       
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         <div className="flex items-center justify-between h-16 gap-2">
-          {/* Brand Logo & Name */}
-          <div className="flex items-center gap-3 group cursor-pointer" onClick={onReset} title="Return to Cosmic Sanctuary">
-            <div className="relative">
-              <div className="absolute inset-0 bg-indigo-500 rounded-full blur-md opacity-0 group-hover:opacity-40 transition-opacity duration-500 animate-pulse"></div>
-              <CelestialCompassIcon className="w-8 h-8 text-indigo-400 relative z-10 transition-transform duration-700 group-hover:rotate-180 group-hover:scale-110" />
+          {/* Left: Mobile Menu Button + Brand Logo & Name */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            {showReset && onOpenMobileMenu && (
+              <button
+                onClick={onOpenMobileMenu}
+                className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                aria-label="Open navigation menu"
+              >
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            )}
+            <div className="flex items-center gap-2 sm:gap-3 group cursor-pointer min-w-0" onClick={onReset} title="Return to Cosmic Sanctuary">
+              <div className="relative flex-shrink-0">
+                <div className="absolute inset-0 bg-indigo-500 rounded-full blur-md opacity-0 group-hover:opacity-40 transition-opacity duration-500 animate-pulse"></div>
+                <CelestialCompassIcon className="w-7 h-7 sm:w-8 sm:h-8 text-indigo-400 relative z-10 transition-transform duration-700 group-hover:rotate-180 group-hover:scale-110" />
+              </div>
+              <h1 className={`text-lg sm:text-2xl font-bold tracking-tight truncate ${showReset ? 'hidden sm:block' : 'block'}`}>
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 animate-shimmer bg-[length:200%_auto] group-hover:text-white transition-colors">
+                  Celestial Compass
+                </span>
+              </h1>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 animate-shimmer bg-[length:200%_auto] group-hover:text-white transition-colors">
-                Celestial Compass
-              </span>
-            </h1>
           </div>
 
           {/* Center Sign Switcher (if sign selected) */}

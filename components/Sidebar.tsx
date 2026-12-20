@@ -33,6 +33,7 @@ interface SidebarProps {
   onNavigate: (feature: FeatureView) => void;
   isCollapsed: boolean;
   onToggle: () => void;
+  isMobileDrawer?: boolean;
 }
 
 const features: { id: FeatureView; label: string; icon: React.FC<React.SVGProps<SVGSVGElement>> }[] = [
@@ -98,9 +99,9 @@ const featureColors: Record<FeatureView, { text: string, hoverText: string, acti
     aboutDeveloper: { text: 'text-blue-400', hoverText: 'group-hover:text-blue-300', activeGradient: 'from-blue-500/20', border: 'bg-blue-500' },
 };
 
-export const Sidebar: React.FC<SidebarProps> = ({ sign, activeFeature, onNavigate, isCollapsed, onToggle }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ sign, activeFeature, onNavigate, isCollapsed, onToggle, isMobileDrawer = false }) => {
   return (
-    <aside className={`relative flex flex-col transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] border-r border-white/5 shadow-2xl z-40 ${isCollapsed ? 'w-20' : 'w-72'}`}>
+    <aside className={`relative flex flex-col transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] border-r border-white/5 shadow-2xl z-40 h-full ${isCollapsed ? 'w-20' : 'w-72'}`}>
       {/* Sentient Background */}
       <div className="absolute inset-0 bg-slate-900/95 backdrop-blur-xl z-0"></div>
       <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-indigo-950/20 to-slate-900 z-0 pointer-events-none"></div>
@@ -113,12 +114,20 @@ export const Sidebar: React.FC<SidebarProps> = ({ sign, activeFeature, onNavigat
               <button
                 onClick={onToggle}
                 className={`w-full flex items-center p-2 rounded-lg text-slate-400 hover:text-white transition-all duration-300 hover:bg-white/5 group border border-transparent hover:border-white/10 ${isCollapsed ? 'justify-center' : 'justify-between'}`}
-                aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                aria-label={isMobileDrawer ? "Close navigation menu" : (isCollapsed ? "Expand sidebar" : "Collapse sidebar")}
               >
-                {!isCollapsed && <span className="text-xs font-medium uppercase tracking-widest pl-2">Navigation</span>}
-                <div className={`transition-transform duration-500 ${isCollapsed ? '' : 'rotate-180'}`}>
+                {!isCollapsed && (
+                  <span className="text-xs font-medium uppercase tracking-widest pl-2">
+                    {isMobileDrawer ? 'Close Menu' : 'Navigation'}
+                  </span>
+                )}
+                {isMobileDrawer ? (
+                  <span className="text-lg leading-none px-1">&times;</span>
+                ) : (
+                  <div className={`transition-transform duration-500 ${isCollapsed ? '' : 'rotate-180'}`}>
                     {isCollapsed ? <ChevronDoubleRightIcon className="w-5 h-5" /> : <ChevronDoubleLeftIcon className="w-5 h-5" />}
-                </div>
+                  </div>
+                )}
               </button>
             </div>
           </div>

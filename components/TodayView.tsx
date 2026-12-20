@@ -30,11 +30,11 @@ const SimpleMarkdown: React.FC<{ text: string }> = React.memo(({ text }) => {
 });
 
 const Section: React.FC<{ title: string; icon: React.FC<any>; children: React.ReactNode; cta?: React.ReactNode }> = ({ title, icon: Icon, children, cta }) => (
-  <section className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-shadow p-6 animate-magical-reveal">
-    <div className="flex justify-between items-center mb-4">
-      <h3 className="text-xl font-bold text-slate-800 flex items-center gap-2.5">
-        <Icon className="w-5 h-5 text-indigo-600" />
-        {title}
+  <section className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-shadow p-4 sm:p-6 animate-magical-reveal">
+    <div className="flex flex-wrap justify-between items-center gap-2 mb-3 sm:mb-4">
+      <h3 className="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+        <Icon className="w-5 h-5 text-indigo-600 flex-shrink-0" />
+        <span>{title}</span>
       </h3>
       {cta}
     </div>

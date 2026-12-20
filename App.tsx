@@ -59,6 +59,7 @@ const App: React.FC = () => {
   const [isGlobalLoading, setGlobalLoading] = useState<boolean>(false);
   const [isPolicyModalOpen, setIsPolicyModalOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const chatRef = useRef<LocalChat | null>(null);
   
@@ -297,6 +298,7 @@ const App: React.FC = () => {
         currentSign={zodiacSign}
         onSelectSign={(newSign) => initializeAppForSign(newSign)}
         onNavigate={handleNavigation}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
       />
       <main>
         {!showMainApp ? (
@@ -313,6 +315,9 @@ const App: React.FC = () => {
             onNavigate={handleNavigation}
             isSidebarCollapsed={isSidebarCollapsed}
             onToggleSidebar={() => setIsSidebarCollapsed(prev => !prev)}
+            isMobileMenuOpen={isMobileMenuOpen}
+            onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
+            onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           >
             {renderFeature()}
           </MainLayout>
